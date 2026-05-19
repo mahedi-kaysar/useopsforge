@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpsForge Diagrams Reference</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 20px; background: #fafafa; }
+  h1 { color: #1565c0; }
+  .diagram { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 24px; margin: 32px 0; text-align: center; page-break-inside: avoid; }
+  .caption { font-style: italic; color: #555; margin-top: 12px; }
+  @media print { body { background: #fff; } .diagram { border: 2px solid #333; } }
+</style>
+</head>
+<body>
+<h1>OpsForge — Architecture Diagrams</h1>
+<p>Open in browser, then copy/paste into Word or PowerPoint, or Print → PDF. All diagrams are SVG (always visible).</p>
+
+<div class="diagram">
+<svg width="640" height="300" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="20" width="560" height="70" rx="10" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="320" y="50" text-anchor="middle" font-size="16" font-weight="bold">Control Plane (OpsForge SaaS)</text>
+  <text x="320" y="72" text-anchor="middle" font-size="12">API Gateway | Auth | AI Planner | Temporal | Skill Registry | Billing</text>
+  <line x1="320" y1="90" x2="320" y2="110" stroke="#333" stroke-width="2" marker-end="url(#a1)"/>
+  <rect x="40" y="115" width="560" height="70" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="320" y="145" text-anchor="middle" font-size="16" font-weight="bold">Agent (Customer VM / Kubernetes)</text>
+  <text x="320" y="167" text-anchor="middle" font-size="12">Go binary | Outbound gRPC | Skill Manager | Sandbox</text>
+  <line x1="320" y1="185" x2="320" y2="205" stroke="#333" stroke-width="2" marker-end="url(#a1)"/>
+  <rect x="40" y="210" width="560" height="70" rx="10" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="320" y="240" text-anchor="middle" font-size="16" font-weight="bold">Docker Skills + Customer Workloads</text>
+  <text x="320" y="262" text-anchor="middle" font-size="12">Deploy | Monitor | SSL | AIOps | Cloud APIs</text>
+  <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker></defs>
+</svg>
+<p class="caption">Figure 1: Three-layer platform architecture</p>
+</div>
+
+<div class="diagram">
+<svg width="900" height="140" viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Calibri" font-size="12" fill="#333">
+    <rect x="10" y="40" width="100" height="55" rx="6" fill="#1565C0"/><text x="60" y="72" text-anchor="middle" fill="#fff">User Prompt</text>
+    <rect x="130" y="40" width="100" height="55" rx="6" fill="#1565C0"/><text x="180" y="65" text-anchor="middle" fill="#fff">AI Planner</text><text x="180" y="82" text-anchor="middle" fill="#fff" font-size="10">Clarify</text>
+    <rect x="250" y="40" width="100" height="55" rx="6" fill="#F9A825"/><text x="300" y="65" text-anchor="middle" fill="#fff">Skill Gap</text><text x="300" y="82" text-anchor="middle" fill="#fff" font-size="10">+ Confirm</text>
+    <rect x="370" y="40" width="100" height="55" rx="6" fill="#F9A825"/><text x="420" y="72" text-anchor="middle" fill="#fff">Cost Est.</text>
+    <rect x="490" y="40" width="100" height="55" rx="6" fill="#2E7D32"/><text x="540" y="72" text-anchor="middle" fill="#fff">Temporal</text>
+    <rect x="610" y="40" width="100" height="55" rx="6" fill="#2E7D32"/><text x="660" y="72" text-anchor="middle" fill="#fff">Agent Run</text>
+    <rect x="730" y="40" width="100" height="55" rx="6" fill="#4CAF50"/><text x="780" y="72" text-anchor="middle" fill="#fff">Live</text>
+    <path d="M110 67 L130 67 M230 67 L250 67 M350 67 L370 67 M470 67 L490 67 M590 67 L610 67 M710 67 L730 67" stroke="#333" stroke-width="2" marker-end="url(#a2)"/>
+  </g>
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+</svg>
+<p class="caption">Figure 2: End-to-end execution flow</p>
+</div>
+
+<div class="diagram">
+<svg width="500" height="280" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="120" y="5" width="260" height="32" rx="4" fill="#37474F"/><text x="250" y="26" text-anchor="middle" fill="#fff" font-size="11">Dashboard (CDN)</text>
+  <line x1="250" y1="37" x2="250" y2="50" stroke="#666"/>
+  <rect x="90" y="52" width="320" height="32" rx="4" fill="#1565C0"/><text x="250" y="73" text-anchor="middle" fill="#fff" font-size="11">API Gateway + Serverless Functions (Go)</text>
+  <line x1="250" y1="84" x2="250" y2="97" stroke="#1565C0"/>
+  <rect x="70" y="99" width="360" height="36" rx="4" fill="#6A1B9A"/><text x="250" y="122" text-anchor="middle" fill="#fff" font-size="11">NATS JetStream + Temporal (Spot Kubernetes)</text>
+  <rect x="140" y="145" width="220" height="32" rx="4" fill="#2E7D32"/><text x="250" y="166" text-anchor="middle" fill="#fff" font-size="11">PostgreSQL (OCI Free Tier)</text>
+  <rect x="40" y="195" width="420" height="70" rx="8" fill="none" stroke="#FF9800" stroke-width="2" stroke-dasharray="8"/>
+  <text x="250" y="225" text-anchor="middle" fill="#E65100" font-size="14" font-weight="bold">Customer Infrastructure</text>
+  <text x="250" y="248" text-anchor="middle" fill="#666" font-size="11">Agent + Docker Skills — your compute cost: €0</text>
+</svg>
+<p class="caption">Figure 3: Near-zero-cost OCI control plane</p>
+</div>
+
+<div class="diagram">
+<svg width="600" height="120" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+  <line x1="30" y1="60" x2="570" y2="60" stroke="#42A5F5" stroke-width="4"/>
+  <circle cx="60" cy="60" r="14" fill="#4CAF50"/><text x="60" y="30" text-anchor="middle" font-size="11" font-weight="bold">30d</text>
+  <circle cx="180" cy="60" r="14" fill="#2196F3"/><text x="180" y="30" text-anchor="middle" font-size="11" font-weight="bold">60d</text>
+  <circle cx="300" cy="60" r="14" fill="#FF9800"/><text x="300" y="30" text-anchor="middle" font-size="11" font-weight="bold">90d</text>
+  <circle cx="420" cy="60" r="14" fill="#9C27B0"/><text x="420" y="30" text-anchor="middle" font-size="11" font-weight="bold">Y1</text>
+  <circle cx="540" cy="60" r="16" fill="#F44336"/><text x="540" y="30" text-anchor="middle" font-size="11" font-weight="bold">Scale</text>
+  <text x="60" y="95" text-anchor="middle" font-size="9">MVP</text>
+  <text x="180" y="95" text-anchor="middle" font-size="9">SaaS</text>
+  <text x="300" y="95" text-anchor="middle" font-size="9">Revenue</text>
+  <text x="420" y="95" text-anchor="middle" font-size="9">€3k MRR</text>
+  <text x="540" y="95" text-anchor="middle" font-size="9">Marketplace</text>
+</svg>
+<p class="caption">Figure 4: 90-day to Year 1 roadmap</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="OpsForge Documentation">
+<title>OpsForge AI Platform - Master Document</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page { size: A4; margin: 2.0cm 2.0cm 2.0cm 2.0cm; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; color: #222; }
+  h1 { font-size: 22pt; color: #1565C0; border-bottom: 2px solid #1565C0; padding-bottom: 6px; page-break-before: always; }
+  h1.first { page-break-before: auto; }
+  h2 { font-size: 16pt; color: #0D47A1; margin-top: 18px; }
+  h3 { font-size: 13pt; color: #333; margin-top: 14px; }
+  p { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th { background: #D9E2F3; font-weight: bold; text-align: left; padding: 8px; border: 1px solid #666; }
+  td { padding: 8px; border: 1px solid #666; vertical-align: top; }
+  .title-page { text-align: center; margin-top: 120px; }
+  .subtitle { font-size: 14pt; color: #555; margin-top: 12px; }
+  .meta { font-size: 10pt; color: #777; margin-top: 40px; }
+  .prompt-box { background: #F5F5F5; border-left: 4px solid #1565C0; padding: 12px 16px; margin: 12px 0; }
+  .prompt-text { font-style: italic; color: #333; }
+  .caption { text-align: center; font-size: 10pt; color: #555; font-style: italic; margin: 8px 0 20px 0; }
+  .toc li { margin: 4px 0; }
+  ul { margin: 6px 0 6px 20px; }
+  .figure { text-align: center; margin: 16px 0; }
+  .tag { display: inline-block; background: #E3F2FD; color: #1565C0; padding: 2px 8px; border-radius: 4px; font-size: 9pt; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="title-page">
+  <p style="font-size:28pt;font-weight:bold;color:#1565C0;">OpsForge AI Platform</p>
+  <p class="subtitle">Master Product, Architecture &amp; Business Document</p>
+  <p class="meta">Version 1.0 | May 2026 | Confidential<br>
+  Prepared for: Md Mahdi Kaysar | Founder &amp; CEO | Dublin, Ireland</p>
+</div>
+
+<p class="meta" style="text-align:center;margin-top:60px;">
+  <b>How to save as Word (.docx):</b> Open this file in Microsoft Word → File → Save As → Word Document (.docx)
+</p>
+
+<div style="page-break-before:always"></div>
+
+<h1 class="first">Table of Contents</h1>
+<ol class="toc">
+  <li>Executive Summary</li>
+  <li>Vision and Problem Statement</li>
+  <li>Existing Systems and Product Scope</li>
+  <li>Platform Architecture</li>
+  <li>Security Model</li>
+  <li>Subscription Tiers and Personas</li>
+  <li>Prompt Examples by Category</li>
+  <li>End-to-End Execution Flow</li>
+  <li>Cost and Revenue Model</li>
+  <li>Competitive Landscape</li>
+  <li>Product Roadmap</li>
+  <li>Go-to-Market Strategy</li>
+  <li>Risks and Mitigations</li>
+  <li>90-Day Execution Checklist</li>
+  <li>Appendix</li>
+</ol>
+
+<h1>1. Executive Summary</h1>
+<p><b>OpsForge AI Platform</b> is an agentic DevOps system where customers <b>bring their own infrastructure</b> (VMs, Kubernetes, on-premises). A lightweight <b>Go agent</b> runs inside the customer environment with <b>outbound-only</b> connectivity. A cloud-hosted <b>control plane</b> provides AI planning, Temporal workflows, billing, permissions, audit logging, and a Docker-based <b>skill marketplace</b>.</p>
+<p>The platform evolves through three layers:</p>
+<ul>
+  <li><b>Developer Assistant</b> — build and deploy inside the user's cloud</li>
+  <li><b>DevOps Assistant</b> — monitor, troubleshoot, safe auto-fix</li>
+  <li><b>Autonomous Cloud Operator</b> — Kubernetes, scaling, security, cost optimization</li>
+</ul>
+<p><b>Go-to-market wedge:</b> Multi-tenant monitoring + SSL + status pages for agencies/freelancers, deployed via the agent on <b>Oracle Cloud (OCI)</b>, with control-plane target cost of <b>€20–€50/month</b>.</p>
+<p><b>Positioning:</b> <i>"The Angie of DevOps"</i> — an AI employee for infrastructure, not a hosted PaaS.</p>
+
+<h1>2. Vision and Problem Statement</h1>
+<p><b>Core insight:</b> <i>"I want automation, but I want it inside my cloud, not yours."</i></p>
+<table>
+<tr><th>Pain</th><th>Current State</th><th>OpsForge Response</th></tr>
+<tr><td>Vendor lock-in</td><td>PaaS hosts your runtime</td><td>Agent on customer VM/K8s</td></tr>
+<tr><td>Compliance / GDPR</td><td>Data leaves tenant</td><td>User-owned execution plane</td></tr>
+<tr><td>Skills gap</td><td>Consultants at €250/hr</td><td>Tiered AI agent by subscription</td></tr>
+<tr><td>Tool sprawl</td><td>CI + monitor + deploy separate</td><td>Unified control plane + skills</td></tr>
+<tr><td>Unsafe AI</td><td>Chat suggests shell commands</td><td>Structured plans + permissions + sandbox</td></tr>
+</table>
+
+<h1>3. Existing Systems and Product Scope</h1>
+<h2>3.1 Primary Platform (Copilot / PDF Vision)</h2>
+<p><b>Control plane</b> (SaaS) + <b>Go agent</b> (customer infra) + <b>Docker skills</b> (modular capabilities).</p>
+<p><b>Stack:</b> Next.js 15, Go backend, PostgreSQL, Redis, Temporal, NATS JetStream, gRPC.</p>
+
+<h2>3.2 AIOps Module (GitHub Prototype: invst-git/OpsForge-AI)</h2>
+<p>Existing prototype: <b>AlertOps</b>, <b>PredictiveOps</b>, <b>PatchOps</b>, <b>TaskOps</b>, orchestrator, React dashboard, kill switch, AWS Bedrock, optional DynamoDB. Package as an <b>AIOps skill pack</b> within the platform.</p>
+
+<div class="figure">
+<svg width="620" height="280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="20" width="540" height="70" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="310" y="55" text-anchor="middle" font-family="Calibri" font-size="14" font-weight="bold">Control Plane (SaaS)</text>
+  <text x="310" y="75" text-anchor="middle" font-family="Calibri" font-size="11">API | Auth | AI Planner | Temporal | Skill Registry | Billing</text>
+  <path d="M310 90 L310 110" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="40" y="115" width="540" height="70" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="310" y="150" text-anchor="middle" font-family="Calibri" font-size="14" font-weight="bold">Agent (Customer VM / Kubernetes)</text>
+  <text x="310" y="170" text-anchor="middle" font-family="Calibri" font-size="11">Go binary | gRPC outbound | Skill Manager | Sandbox</text>
+  <path d="M310 185 L310 205" stroke="#333" stroke-width="2"/>
+  <rect x="40" y="210" width="540" height="60" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="310" y="245" text-anchor="middle" font-family="Calibri" font-size="14" font-weight="bold">Skills + Workloads (Docker)</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker></defs>
+</svg>
+<p class="caption">Figure 1: Three-layer platform architecture</p>
+</div>
+
+<h1>4. Platform Architecture</h1>
+<h2>4.1 Control Plane Services</h2>
+<table>
+<tr><th>Service</th><th>Responsibility</th></tr>
+<tr><td>API Gateway</td><td>REST, WebSockets, rate limiting</td></tr>
+<tr><td>Auth Service</td><td>Users, teams, OAuth, JWT, agent API keys</td></tr>
+<tr><td>Billing Service</td><td>Stripe, tiers, usage metering, marketplace</td></tr>
+<tr><td>AI Planner</td><td>Prompt → structured plan; skill gap detection; replanning</td></tr>
+<tr><td>Task Orchestrator</td><td>Temporal workflows: retries, timeouts, state</td></tr>
+<tr><td>Agent Manager</td><td>Agent health, task dispatch via gRPC streaming</td></tr>
+<tr><td>Skill Registry</td><td>Metadata, versions, signatures, Docker images</td></tr>
+<tr><td>Permissions Engine</td><td>User, skill, subscription validation</td></tr>
+<tr><td>Audit Logs</td><td>Immutable compliance history</td></tr>
+</table>
+
+<h2>4.2 Agent (Customer Infrastructure)</h2>
+<ul>
+  <li>Install: <code>curl -s https://opsforge.example/install.sh | bash</code></li>
+  <li>Outbound-only gRPC — never SSH from OpsForge into customer systems</li>
+  <li>Executes signed Docker skills in sandbox with resource limits</li>
+  <li>Reports heartbeats, logs, and results to control plane</li>
+</ul>
+
+<h2>4.3 Near-Zero-Cost Control Plane (OCI Reference)</h2>
+<table>
+<tr><th>Component</th><th>Technology</th><th>Est. Cost/mo</th></tr>
+<tr><td>Frontend</td><td>Object Storage + CDN</td><td>€0–2</td></tr>
+<tr><td>API</td><td>API Gateway + Functions (Go)</td><td>€0–5</td></tr>
+<tr><td>Queue</td><td>NATS JetStream on spot K8s</td><td>€5–10</td></tr>
+<tr><td>Workflows</td><td>Temporal workers on spot</td><td>€5–10</td></tr>
+<tr><td>Database</td><td>Autonomous PostgreSQL free tier</td><td>€0</td></tr>
+<tr><td>Storage</td><td>Object Storage</td><td>€1–5</td></tr>
+<tr><td>AI</td><td>Groq / local LLM</td><td>€5–20</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>€20–50</b></td></tr>
+</table>
+<p>Portable to AWS, GCP, Azure, Hetzner, on-prem — swap only serverless and object-storage adapters.</p>
+
+<div class="figure">
+<svg width="640" height="120" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Calibri" font-size="10">
+    <rect x="10" y="40" width="70" height="40" rx="4" fill="#E3F2FD" stroke="#1565C0"/><text x="45" y="65" text-anchor="middle">User Prompt</text>
+    <rect x="95" y="40" width="70" height="40" rx="4" fill="#E3F2FD" stroke="#1565C0"/><text x="130" y="58" text-anchor="middle">AI Planner</text><text x="130" y="72" text-anchor="middle">Clarify</text>
+    <rect x="180" y="40" width="70" height="40" rx="4" fill="#FFF9C4" stroke="#F9A825"/><text x="215" y="58" text-anchor="middle">Skill Gap</text><text x="215" y="72" text-anchor="middle">Check</text>
+    <rect x="265" y="40" width="70" height="40" rx="4" fill="#FFF9C4" stroke="#F9A825"/><text x="300" y="58" text-anchor="middle">Plan +</text><text x="300" y="72" text-anchor="middle">Confirm</text>
+    <rect x="350" y="40" width="75" height="40" rx="4" fill="#E8F5E9" stroke="#2E7D32"/><text x="387" y="65" text-anchor="middle">Temporal</text>
+    <rect x="440" y="40" width="75" height="40" rx="4" fill="#E8F5E9" stroke="#2E7D32"/><text x="477" y="65" text-anchor="middle">Agent+Skills</text>
+    <rect x="530" y="40" width="55" height="40" rx="4" fill="#C8E6C9" stroke="#2E7D32"/><text x="557" y="65" text-anchor="middle">Done</text>
+    <path d="M80 60 L95 60 M165 60 L180 60 M250 60 L265 60 M335 60 L350 60 M425 60 L440 60 M515 60 L530 60" stroke="#333" stroke-width="1.5" marker-end="url(#a2)"/>
+    <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#333"/></marker></defs>
+  </g>
+</svg>
+<p class="caption">Figure 2: End-to-end execution flow</p>
+</div>
+
+<h1>5. Security Model</h1>
+<ul>
+  <li><b>Zero-trust:</b> AI never executes raw shell commands</li>
+  <li>All actions pass Permissions Engine + skill sandbox</li>
+  <li><b>Outbound-only</b> agent connections</li>
+  <li>Signed agent binaries and signed skill manifests</li>
+  <li>mTLS between agent and control plane</li>
+  <li>Global and per-environment <b>kill switch</b></li>
+  <li>Full audit trail (SOC2 path)</li>
+</ul>
+
+<h1>6. Subscription Tiers and Personas</h1>
+<table>
+<tr><th>Tier</th><th>Price (GTM)</th><th>Capabilities</th></tr>
+<tr><td>Developer Assistant</td><td>€29/month</td><td>Build, deploy, Git, SSL, basic logs</td></tr>
+<tr><td>DevOps / Agency</td><td>€79/month</td><td>Auto-fix, monitoring, cron, rollbacks, multi-client</td></tr>
+<tr><td>Enterprise / Operator</td><td>€149+/month</td><td>K8s at scale, security scans, cloud APIs, audit</td></tr>
+</table>
+
+<div class="figure">
+<svg width="620" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="20" width="280" height="70" rx="6" fill="#E8F5E9" stroke="#2E7D32"/><text x="160" y="48" text-anchor="middle" font-family="Calibri" font-weight="bold">Entrepreneur</text><text x="160" y="68" text-anchor="middle" font-family="Calibri" font-size="11">MVP on own VPS, cost estimates</text>
+  <rect x="320" y="20" width="280" height="70" rx="6" fill="#E8F5E9" stroke="#2E7D32"/><text x="460" y="48" text-anchor="middle" font-family="Calibri" font-weight="bold">Developer</text><text x="460" y="68" text-anchor="middle" font-family="Calibri" font-size="11">Git deploy, logs, rollbacks</text>
+  <rect x="20" y="110" width="280" height="70" rx="6" fill="#E8F5E9" stroke="#2E7D32"/><text x="160" y="138" text-anchor="middle" font-family="Calibri" font-weight="bold">DevOps / Agency</text><text x="160" y="158" text-anchor="middle" font-family="Calibri" font-size="11">Multi-tenant SaaS on OKE</text>
+  <rect x="320" y="110" width="280" height="70" rx="6" fill="#E8F5E9" stroke="#2E7D32"/><text x="460" y="138" text-anchor="middle" font-family="Calibri" font-weight="bold">SRE</text><text x="460" y="158" text-anchor="middle" font-family="Calibri" font-size="11">AIOps, patching, kill switch</text>
+  <rect x="170" y="195" width="280" height="0" fill="none"/>
+</svg>
+<p class="caption">Figure 3: Primary user personas</p>
+</div>
+
+<h1>7. Prompt Examples by Category</h1>
+<p>OpsForge accepts natural-language prompts. The AI Planner may clarify, show a <b>Skill Gap Report</b>, present architecture + cost estimate, and require <b>confirmation</b> before execution.</p>
+
+<h2>7.1 Deployment and Scaffolding</h2>
+<div class="prompt-box">
+<p><b>Example 7.1.1 — Simple web app deploy</b> <span class="tag">Developer Tier</span></p>
+<p class="prompt-text">"Build a Node.js Express API with a health endpoint, containerize it, deploy to my Ubuntu VM, configure Nginx reverse proxy and Let's Encrypt SSL for api.mystartup.com."</p>
+<p><b>Expected:</b> Dockerfile + deploy via docker-build-skill and nginx-skill; health check URL returned.</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.1.2 — Full-stack monitoring SaaS</b> <span class="tag">Agency Tier</span></p>
+<p class="prompt-text">"Create a multi-tenant monitoring SaaS: Next.js frontend, Go Fiber backend, PostgreSQL and Redis on Oracle Cloud, deploy to a new OKE cluster. Include uptime checks and public status pages for agencies."</p>
+<p><b>Expected:</b> Clarifies stack; 20-step Temporal workflow; OCI cost estimate before confirm.</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.1.3 — Git-driven deploy</b> <span class="tag">Developer Tier</span></p>
+<p class="prompt-text">"Connect to github.com/myorg/payments-api on branch main. Run tests, build Docker image, deploy to staging namespace payments-staging on my K3s cluster, run smoke tests."</p>
+<p><b>Expected:</b> git-ops-skill + k8s-deploy-skill; stops on test failure; offers rollback.</p>
+</div>
+
+<h2>7.2 Monitoring and Status Pages</h2>
+<div class="prompt-box">
+<p><b>Example 7.2.1 — Uptime monitoring</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"Monitor https://app.client.com and https://api.client.com every 60 seconds from EU and US. Alert Slack #client-alerts if down more than 2 minutes."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.2.2 — SSL expiry</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"Check SSL certificate expiry for all domains in tenant acme-corp weekly. Email security@acme.com 30 days before expiry."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.2.3 — Status page</b> <span class="tag">Agency Tier</span></p>
+<p class="prompt-text">"Create a public status page for tenant acme-corp with components API, Web App, Database. Use subdomain status.acme.com."</p>
+</div>
+
+<h2>7.3 Troubleshooting and Auto-Remediation</h2>
+<div class="prompt-box">
+<p><b>Example 7.3.1 — Log investigation (read-only)</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"API latency spiked in the last hour. Analyze backend logs on production, identify root cause, suggest fix. Do not apply changes without approval."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.3.2 — Auto-restart</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"Pod payments-worker in namespace prod has been CrashLoopBackOff for 10 minutes. Diagnose and restart safely if memory limit is the cause."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.3.3 — Rollback</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"Rollback frontend deployment to revision 42. Run health checks after rollback."</p>
+</div>
+
+<h2>7.4 Kubernetes and Infrastructure</h2>
+<div class="prompt-box">
+<p><b>Example 7.4.1 — Provision OKE cluster</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Provision a 3-node OKE cluster in eu-frankfurt-1 for project monitor-saas. Use spot nodes where possible. Show cost estimate before creating."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.4.2 — Scale workload</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"Scale deployment frontend in namespace production to 5 replicas. Enable HPA targeting 70% CPU."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.4.3 — Ingress and TLS</b> <span class="tag">Developer Tier</span></p>
+<p class="prompt-text">"Expose service backend on https://api.example.com with Let's Encrypt using cert-manager issuer letsencrypt-prod."</p>
+</div>
+
+<h2>7.5 Security and Compliance</h2>
+<div class="prompt-box">
+<p><b>Example 7.5.1 — Vulnerability scan</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Run container vulnerability scan on all images in namespace production. Block deploy if critical CVEs found."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.5.2 — Secret rotation</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Rotate JWT signing secret for backend API. Update Kubernetes secret and rolling restart with zero downtime. Require approval."</p>
+</div>
+
+<h2>7.6 AIOps and Incident (OpsForge-AI Module)</h2>
+<div class="prompt-box">
+<p><b>Example 7.6.1 — Alert correlation</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"We received 47 alerts in 5 minutes for database and API. Correlate into incidents and show probable root cause."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.6.2 — Predictive risk</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Forecast disk and CPU for API servers over next 24 hours. Flag risks above 85% utilization."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.6.3 — Safe patching</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Patch nginx on canary hosts web-01 and web-02. Pre-flight checks, health verify, phased rollout with auto-rollback on failure."</p>
+</div>
+
+<h2>7.7 Cost Optimization</h2>
+<div class="prompt-box">
+<p><b>Example 7.7.1 — Rightsizing</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Analyze CPU and memory for all deployments in namespace prod over 14 days. Recommend rightsizing and estimated monthly savings. Report only unless I approve apply."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.7.2 — Spot instances</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Migrate non-critical worker node pool to spot instances. Maintain minimum 2 stable nodes for control workloads."</p>
+</div>
+
+<h2>7.8 Agency and Multi-Tenant</h2>
+<div class="prompt-box">
+<p><b>Example 7.8.1 — New client tenant</b> <span class="tag">Agency Tier</span></p>
+<p class="prompt-text">"Onboard client BrightDental: create tenant, 5 uptime monitors, SSL checks, status page at status.brightdental.ie, Slack webhook for alerts."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.8.2 — Clone environment</b> <span class="tag">DevOps Tier</span></p>
+<p class="prompt-text">"Clone staging configuration to pre-prod namespace preprod-client-x including secret references (not values) and ingress rules."</p>
+</div>
+
+<h2>7.9 Hobbyist and Learning</h2>
+<div class="prompt-box">
+<p><b>Example 7.9.1 — Homelab</b> <span class="tag">Community</span></p>
+<p class="prompt-text">"Deploy Uptime Kuma on my Raspberry Pi K3s in namespace homelab. Show me the plan before executing."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.9.2 — Dry-run learning</b> <span class="tag">Community</span></p>
+<p class="prompt-text">"Explain each step to deploy a static site with Nginx on my VM. Run in dry-run mode only."</p>
+</div>
+
+<h2>7.10 Platform Control</h2>
+<div class="prompt-box">
+<p><b>Example 7.10.1 — Skill gap</b></p>
+<p class="prompt-text">"Deploy to Azure AKS in westeurope."</p>
+<p><b>Expected:</b> Skill Gap Report if azure-kubernetes-skill missing; install / modify / cancel options.</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.10.2 — Kill switch</b></p>
+<p class="prompt-text">"Emergency stop: halt all autonomous actions on agent prod-agent-01 immediately."</p>
+</div>
+<div class="prompt-box">
+<p><b>Example 7.10.3 — Audit export</b> <span class="tag">Enterprise Tier</span></p>
+<p class="prompt-text">"Export all AI and agent actions for tenant acme-corp for last 30 days as CSV for compliance review."</p>
+</div>
+
+<h2>7.11 Prompt Writing Tips</h2>
+<ul>
+  <li>Specify cloud provider and region (e.g., Oracle Cloud eu-frankfurt-1)</li>
+  <li>State stack (Next.js + Go, Node, Python)</li>
+  <li>Clarify multi-tenant vs single-tenant</li>
+  <li>Say <i>"show plan and cost before executing"</i> for production safety</li>
+  <li>Say <i>"approval required before destructive changes"</i></li>
+  <li>Reference existing cluster, namespace, or VM to avoid duplicates</li>
+  <li>Use <i>dry-run</i> on homelab/free tiers</li>
+</ul>
+
+<h1>8. End-to-End Execution Flow</h1>
+<ol>
+  <li>User submits natural-language prompt</li>
+  <li>AI Planner requests clarifications if needed</li>
+  <li>Loads installed skills and builds tool schema</li>
+  <li>Skill Gap Report if skills missing</li>
+  <li>Architecture diagram + step list + cost estimate shown</li>
+  <li>User confirms execution</li>
+  <li>Permissions Engine validates tier and policies</li>
+  <li>Temporal workflow created</li>
+  <li>Agent Manager dispatches tasks via gRPC</li>
+  <li>Agent executes Docker skills in sandbox</li>
+  <li>AI replans on failure if configured</li>
+  <li>Health checks and final confirmation</li>
+</ol>
+
+<h1>9. Cost and Revenue Model</h1>
+<h2>9.1 Operating Cost (Your Control Plane)</h2>
+<table>
+<tr><th>Scale</th><th>Cost</th></tr>
+<tr><td>Launch (0–100 customers)</td><td>€20–50/month (OCI serverless + spot)</td></tr>
+<tr><td>1,000 agents</td><td>Low marginal — customer pays VM compute</td></tr>
+</table>
+<h2>9.2 Revenue Streams</h2>
+<table>
+<tr><th>Stream</th><th>Model</th></tr>
+<tr><td>Subscriptions</td><td>€29 / €79 / €149+ per month</td></tr>
+<tr><td>Per-environment</td><td>€19–99+ per VM/cluster by tier</td></tr>
+<tr><td>Usage</td><td>Per workflow, build, deploy, troubleshoot</td></tr>
+<tr><td>Marketplace</td><td>70/30 revenue share on paid skills</td></tr>
+</table>
+<h2>9.3 Unit Economics</h2>
+<table>
+<tr><th>Agents</th><th>Illustrative MRR (~€49 blended)</th></tr>
+<tr><td>100</td><td>€4,900/month</td></tr>
+<tr><td>1,000</td><td>€49,000/month</td></tr>
+<tr><td>10,000</td><td>€490,000/month</td></tr>
+</table>
+<p>Target gross margin: <b>80–95%</b>. Year 1 goal: <b>€3k MRR</b>, 100+ customers.</p>
+
+<h1>10. Competitive Landscape</h1>
+<table>
+<tr><th>Product</th><th>Strength</th><th>Weakness vs OpsForge</th></tr>
+<tr><td>Vercel / Netlify</td><td>Easy deploy</td><td>Vendor-hosted; lock-in</td></tr>
+<tr><td>GitHub Copilot Workspace</td><td>AI planning</td><td>No agent in customer infra</td></tr>
+<tr><td>PagerDuty / incident.io</td><td>Incidents</td><td>Limited build/deploy automation</td></tr>
+<tr><td>Datadog / New Relic</td><td>Observability</td><td>High cost; AI mostly in UI</td></tr>
+<tr><td>Better Stack / UptimeRobot</td><td>Monitoring</td><td>No autonomous deploy agent</td></tr>
+<tr><td>Pulumi / Terraform</td><td>IaC</td><td>Not prompt-driven operator</td></tr>
+<tr><td>Humanitec</td><td>Platform engineering</td><td>Enterprise-only, expensive</td></tr>
+</table>
+
+<h1>11. Product Roadmap</h1>
+<table>
+<tr><th>Phase</th><th>Timeline</th><th>Deliverables</th></tr>
+<tr><td>Foundation</td><td>Weeks 1–10</td><td>Agent, 3 skills, AI Planner, control plane, E2E workflow</td></tr>
+<tr><td>SaaS</td><td>Months 2–5</td><td>Multi-tenant, billing, dashboard, integrations</td></tr>
+<tr><td>Automation</td><td>Months 5–9</td><td>Policy engine, approvals, real runners, Stripe</td></tr>
+<tr><td>Scale</td><td>Months 9–14</td><td>PagerDuty/Datadog/GitHub, SSO, MSP mode</td></tr>
+<tr><td>Enterprise</td><td>Months 14–20</td><td>On-prem agent, marketplace, EU residency</td></tr>
+</table>
+
+<h1>12. Go-to-Market Strategy</h1>
+<ul>
+  <li><b>Primary:</b> Agencies and freelancers (multi-client monitoring + deploy)</li>
+  <li><b>Secondary:</b> Indie developers and homelab champions</li>
+  <li><b>Channels:</b> Reddit, Indie Hackers, HN, Dev.to, YouTube, MSP partners</li>
+  <li><b>Growth loops:</b> Public status pages, team invites, skill marketplace</li>
+  <li><b>Early offer:</b> 30-day trial with case study rights</li>
+</ul>
+
+<h1>13. Risks and Mitigations</h1>
+<table>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>AI hallucination</td><td>Structured JSON plans; tool-first execution</td></tr>
+<tr><td>Agent causes outage</td><td>Sandbox, tier limits, approvals, rollback skills</td></tr>
+<tr><td>Overbuilding</td><td>90-day checklist; 3 skills first</td></tr>
+<tr><td>Name collision</td><td>OpsForge AI branding; trademark review</td></tr>
+</table>
+
+<h1>14. 90-Day Execution Checklist</h1>
+<table>
+<tr><th>Phase</th><th>Days</th><th>Goals</th></tr>
+<tr><td>Foundation</td><td>1–30</td><td>AI Planner, agent, 3 skills, control plane online</td></tr>
+<tr><td>Platform</td><td>31–60</td><td>Multi-tenant backend, dashboard, monitoring on OCI</td></tr>
+<tr><td>Go-to-market</td><td>61–90</td><td>Launch, 5–10 pilots, first paying customers</td></tr>
+</table>
+<p><b>Key metrics:</b> Active agents → Workflows per day → MRR</p>
+
+<h1>15. Appendix</h1>
+<h2>15.1 Tech Stack</h2>
+<table>
+<tr><th>Layer</th><th>Technology</th></tr>
+<tr><td>Frontend</td><td>Next.js 15, Tailwind, ShadCN</td></tr>
+<tr><td>Backend</td><td>Go, gRPC, Fiber/Echo</td></tr>
+<tr><td>Data</td><td>PostgreSQL, Redis</td></tr>
+<tr><td>Orchestration</td><td>Temporal, NATS JetStream</td></tr>
+<tr><td>Agent</td><td>Go static binary, Docker skills</td></tr>
+<tr><td>AI</td><td>OpenAI/Azure/Claude; Groq/local for cost control</td></tr>
+</table>
+<h2>15.2 OCI Control Plane Diagram</h2>
+<div class="figure">
+<svg width="620" height="340" xmlns="http://www.w3.org/2000/svg">
+  <rect x="200" y="10" width="220" height="40" rx="4" fill="#E3F2FD" stroke="#1565C0"/>
+  <text x="310" y="35" text-anchor="middle" font-family="Calibri" font-size="12">Next.js Dashboard (CDN)</text>
+  <path d="M310 50 L310 65" stroke="#333"/>
+  <rect x="180" y="65" width="260" height="40" rx="4" fill="#E3F2FD" stroke="#1565C0"/>
+  <text x="310" y="90" text-anchor="middle" font-family="Calibri" font-size="12">OCI API Gateway + Functions (Go)</text>
+  <path d="M310 105 L310 120" stroke="#333"/>
+  <rect x="160" y="120" width="300" height="40" rx="4" fill="#FFF9C4" stroke="#F9A825"/>
+  <text x="310" y="145" text-anchor="middle" font-family="Calibri" font-size="12">NATS JetStream + Temporal (Spot K8s)</text>
+  <path d="M310 160 L310 175" stroke="#333"/>
+  <rect x="200" y="175" width="220" height="40" rx="4" fill="#C8E6C9" stroke="#2E7D32"/>
+  <text x="310" y="200" text-anchor="middle" font-family="Calibri" font-size="12">PostgreSQL (Free Tier)</text>
+  <rect x="40" y="240" width="540" height="50" rx="4" fill="#FFECB3" stroke="#FF8F00"/>
+  <text x="310" y="270" text-anchor="middle" font-family="Calibri" font-size="13" font-weight="bold">Agent on Customer VM/K8s (your cost = €0)</text>
+</svg>
+<p class="caption">Figure 4: Near-zero-cost OCI control plane architecture</p>
+</div>
+
+<p><i>Sources: OpsForge AI Platform.pdf (Copilot discussion), GitHub invst-git/OpsForge-AI prototype, platform architecture recommendations.</i></p>
+
+<p style="margin-top:40px;text-align:center;color:#1565C0;"><b>— End of Document —</b></p>
+
+</body>
+</html>
