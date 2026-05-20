@@ -4,7 +4,7 @@ OpsForge AI Platform — Document Package
 INVESTOR SLIDE DECK (NEW)
 -------------------------
 1. OpsForge-Investor-Deck.html  *** RECOMMENDED FOR PRESENTING ***
-   - 14 slides with embedded SVG diagrams on every key slide
+   - 21 slides with embedded SVG diagrams on every key slide
    - Open in Chrome or Edge → Press F11 for fullscreen
    - Navigate: Arrow keys or Next/Prev buttons
    - Export to PDF: Ctrl+P → Save as PDF

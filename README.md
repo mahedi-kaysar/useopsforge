@@ -23,7 +23,7 @@ Related open-core AIOps prototype: [OpsForge-AI](https://github.com/invst-git/Op
 
 | File / folder | Description |
 |---------------|-------------|
-| `OpsForge-Investor-Deck.html` | 14-slide investor presentation (browser, F11 fullscreen) |
+| `OpsForge-Investor-Deck.html` | 21-slide investor presentation (browser, F11 fullscreen) |
 | `OpsForge AI Platform - Master Document.doc` | Full business & architecture document (open in Word) |
 | `OpsForge-Diagrams-Reference.html` | Architecture diagrams (SVG) |
 | `BRANDING.md` | Logo, colors, domains, contact |

@@ -384,6 +384,39 @@
 </table>
 <p>Target gross margin: <b>80–95%</b>. Year 1 goal: <b>€3k MRR</b>, 100+ customers.</p>
 
+<h2>9.4 Skill Marketplace</h2>
+<p>The marketplace is an <b>app store for Docker-based DevOps skills</b> integrated with the Skill Registry and Billing Service. Skills are not generated at prompt time by the LLM; authors publish versioned, signed containers that the agent installs per environment.</p>
+<h3>Lifecycle</h3>
+<ol>
+  <li><b>Publish</b> — Author submits skill manifest + Docker image; OpsForge reviews and signs.</li>
+  <li><b>List</b> — Skill appears in catalog (free or paid, category tags, tier requirements).</li>
+  <li><b>Install</b> — Customer adds skill to an environment; agent pulls image to local cache.</li>
+  <li><b>Plan</b> — AI Planner includes only installed, permitted skills in the tool schema.</li>
+  <li><b>Execute</b> — Agent runs skill in sandbox; audit log records skill ID + version.</li>
+  <li><b>Bill</b> — Paid skills: Stripe Connect splits <b>70% author / 30% OpsForge</b>.</li>
+</ol>
+<h3>Who publishes</h3>
+<table>
+<tr><th>Publisher</th><th>Examples</th></tr>
+<tr><td>OpsForge</td><td>Core deploy, Git, K8s, SSL, monitoring; AIOps pack (AlertOps, PatchOps)</td></tr>
+<tr><td>Partners</td><td>Agency multi-tenant packs, OCI/AWS verticals, status-page bundles</td></tr>
+<tr><td>Community</td><td>Free homelab skills; lower trust / approval defaults</td></tr>
+<tr><td>Enterprise</td><td>Private skills visible only on customer tenant</td></tr>
+</table>
+<h3>Trust model</h3>
+<ul>
+  <li>Signed manifests and image digests; Permissions Engine per skill</li>
+  <li>Sandbox execution — no arbitrary shell from the planner</li>
+  <li>Global and per-environment kill switch</li>
+  <li>Skill Gap Report drives discovery when a workflow needs a missing capability</li>
+</ul>
+<h3>Rollout</h3>
+<ul>
+  <li><b>Months 1–3:</b> OpsForge-built skills only (MVP: 3 core skills)</li>
+  <li><b>Scale phase:</b> Partner submissions and paid vertical packs</li>
+  <li><b>Months 14–20:</b> Full public marketplace + enterprise private listings</li>
+</ul>
+
 <h1>10. Competitive Landscape</h1>
 <table>
 <tr><th>Product</th><th>Strength</th><th>Weakness vs OpsForge</th></tr>
